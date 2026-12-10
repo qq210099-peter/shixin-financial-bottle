@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101d31">
+<title>世鑫・財務瓶中信</title>
+<style>
+:root{--navy:#101d31;--navy2:#172944;--gold:#c9a45f;--cream:#f7f4ed;--ink:#1e293b;--muted:#687386;--line:#e5e0d6}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif}
+header{background:linear-gradient(130deg,#0c1728,#1b3552);color:white;padding:22px max(20px,calc((100% - 1080px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;letter-spacing:.08em}.brand small{display:block;color:#d7c39c;font-weight:500;letter-spacing:.12em;margin-top:4px}
+nav{display:flex;gap:8px;flex-wrap:wrap}button,.tab{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer}
+nav button{background:#ffffff16;color:#fff}nav button.active{background:var(--gold);color:#172033}
+main{max-width:1080px;margin:28px auto;padding:0 18px}.hero{background:var(--navy);color:white;border-radius:22px;padding:34px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #c9a45f55;border-radius:50%;right:-65px;top:-95px;box-shadow:0 0 0 25px #c9a45f0d,0 0 0 55px #c9a45f0a}
+.eyebrow{color:#d7bd8c;letter-spacing:.18em;font-size:12px;font-weight:800}.hero h1{font-size:clamp(28px,5vw,44px);margin:10px 0}.hero p{color:#d6deea;max-width:650px;line-height:1.8;margin:0}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:18px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 28px #15233a08}
+h2{font-size:19px;margin:0 0 16px}.field{margin:14px 0}.field label{display:block;font-size:14px;font-weight:750;margin-bottom:7px}
+input,select,textarea{width:100%;border:1px solid #d8dce3;border-radius:10px;padding:12px 13px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:130px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #c9a45f66;border-color:var(--gold)}
+.primary{background:var(--gold);color:#172033;width:100%;padding:14px}.secondary{background:#edf0f4;color:#25344a}.hint{font-size:12px;color:var(--muted);line-height:1.6}.check{display:flex;align-items:center;gap:9px;font-size:14px}.check input{width:auto}
+.steps{display:grid;gap:14px}.step{display:flex;gap:12px;align-items:flex-start}.num{background:#f1e8d7;color:#7d5b22;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-weight:800;flex:none}
+.hidden{display:none!important}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat{background:#f6f4ef;padding:15px;border-radius:13px}.stat strong{display:block;font-size:26px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.toolbar input,.toolbar select{max-width:230px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:#687386;background:#faf9f6}
+.tag{display:inline-block;background:#f2eadb;color:#795c2a;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700}
+#qr{min-height:140px;display:grid;place-items:center;background:#faf9f6;border:1px dashed #d8d0c1;border-radius:14px;padding:12px;margin:12px 0}
+footer{text-align:center;color:#7c8490;font-size:12px;padding:28px 15px}
+.toast{padding:12px;border-radius:10px;background:#e8f4ec;color:#245b38;margin-top:12px}.toast.error{background:#fbeaea;color:#8c2f2f}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:7px 10px;font-size:12px;border-radius:8px}.approve{background:#245b38;color:#fff}.archive{background:#edf0f4;color:#25344a}.status{display:inline-block;border-radius:20px;padding:3px 8px;font-size:11px;font-weight:700;background:#eef2f7;color:#41546f}.loginbox{max-width:440px;margin:18px auto}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding:26px 22px}.stats{grid-template-columns:1fr 1fr}.tablewrap{overflow:auto}header{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="brand">世鑫營運中心<small>財務顧問師 王志嘉｜FINANCIAL MESSAGE BOTTLE</small></div>
+<nav><button id="tabWrite" class="active" onclick="showTab('write')">寫瓶中信</button><button id="tabWall" onclick="showTab('wall')">公開留言牆</button><button id="tabAdmin" onclick="showTab('admin')">管理後台</button></nav></header>
+<main>
+<section id="write">
+<div class="hero"><div class="eyebrow">YOUR VOICE MATTERS</div><h1>把心中的財務問題，<br>裝進一封瓶中信。</h1><p>退休、保障、資產配置，或任何正在煩惱的財務課題，都可以在這裡留下訊息。每一份提問，都是重新整理未來的起點。</p></div>
+<div class="grid">
+<div class="panel"><h2>寫下你的瓶中信</h2>
+<form id="letterForm">
+<div class="field"><label for="category">想聊聊哪個主題？</label><select id="category" required><option value="">請選擇主題</option><option>退休規劃</option><option>資產配置</option><option>保險保障</option><option>投資現金流</option><option>家庭財務傳承</option><option>其他問題</option></select></div>
+<div class="field"><label for="message">你的問題或想法</label><textarea id="message" maxlength="1200" required placeholder="例如：我希望退休後每個月有穩定現金流，現在可以從哪裡開始規劃？"></textarea><div class="hint" style="text-align:right"><span id="count">0</span>/1200</div></div>
+<div class="field"><label for="nickname">稱呼（選填）</label><input id="nickname" maxlength="30" placeholder="可以留空，使用匿名方式"></div>
+<label class="check"><input type="checkbox" id="anonymous" checked> 同意匿名顯示於公開留言牆（經管理員審核後）</label>
+<p class="hint">送出前請勿填寫身分證字號、電話、地址、帳戶或其他敏感個資。留言送出後會先由管理員審核；勾選同意公開者，核准後會匿名顯示主題、內容與稱呼。未勾選者只供管理員查看，不會公開。</p>
+<button class="primary" type="submit">寄出我的瓶中信</button><div id="success" class="toast hidden">瓶中信已收下！謝謝你願意分享。</div>
+</form></div>
+<div class="panel"><h2>一封瓶中信，三個步驟</h2><div class="steps">
+<div class="step"><div class="num">1</div><div><b>選擇主題</b><div class="hint">找到最貼近你目前需求的方向。</div></div></div>
+<div class="step"><div class="num">2</div><div><b>留下真實問題</b><div class="hint">不需要專業術語，用自己的話說就好。</div></div></div>
+<div class="step"><div class="num">3</div><div><b>等待整理與回應</b><div class="hint">管理者可彙整常見議題，作為講座與內容規劃參考。</div></div></div></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+<h2>活動現場 QR Code</h2><div class="field"><label for="pageUrl">正式網站網址</label><input id="pageUrl" value="https://qq210099-peter.github.io/shixin-financial-bottle/" placeholder="部署後貼上網址，例如 https://your-site.tw"></div><button class="secondary" onclick="makeQR()">產生 QR Code</button><div id="qr"><span class="hint">輸入部署後網址即可產生掃碼圖（需連線載入 QR 程式庫）。</span></div><div class="hint">可將 QR Code 放在講座投影片、桌牌、海報或直播畫面。</div>
+</div></div></section>
+<section id="wall" class="hidden"><div class="hero"><div class="eyebrow">COMMUNITY VOICES</div><h1>漂流而來的每一份心聲</h1><p>這裡呈現經審核後匿名公開的留言。讓問題被看見，讓討論從理解開始。</p></div><div id="wallItems" class="grid" style="grid-template-columns:1fr 1fr"></div></section>
+<section id="admin" class="hidden"><div class="hero"><div class="eyebrow">PRIVATE WORKSPACE</div><h1>瓶中信管理台</h1><p>查看留言、搜尋主題、匯出 CSV，並整理後續服務方向。</p></div>
+<div id="adminLogin" class="panel loginbox"><h2>管理員登入</h2>
+<div class="field"><label for="adminEmail">Email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="管理員 Email"></div>
+<div class="field"><label for="adminPassword">密碼</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="密碼"></div>
+<button class="primary" onclick="adminSignIn()">登入管理後台</button>
+<div id="loginMsg" class="toast hidden"></div>
+<p class="hint">只有已列入管理員名單的帳號能查看與管理留言。</p></div>
+<div id="adminPanel" class="panel hidden" style="margin-top:18px">
+<div class="toolbar" style="justify-content:space-between"><span class="hint" id="adminWho"></span><button class="secondary" onclick="adminSignOut()">登出</button></div>
+<div class="stats"><div class="stat"><strong id="total">0</strong><span>累計留言</span></div><div class="stat"><strong id="pendingCount">0</strong><span>待審核</span></div><div class="stat"><strong id="publicCount">0</strong><span>已公開</span></div><div class="stat"><strong id="topicCount">0</strong><span>不同主題</span></div></div>
+<div class="toolbar"><input id="search" placeholder="搜尋留言內容…" oninput="renderAdmin()"><select id="filter" onchange="renderAdmin()"><option value="">全部主題</option><option>退休規劃</option><option>資產配置</option><option>保險保障</option><option>投資現金流</option><option>家庭財務傳承</option><option>其他問題</option></select><button class="secondary" onclick="exportCSV()">匯出 CSV</button><button class="secondary" onclick="loadAdmin(true)">重新整理</button></div>
+<div class="tablewrap"><table><thead><tr><th>時間</th><th>主題</th><th>留言</th><th>稱呼</th><th>狀態</th><th>操作</th></tr></thead><tbody id="adminRows"></tbody></table></div></div></section>
+</main><footer>世鑫營運中心｜財務顧問師王志嘉<br>留言經管理員審核後匿名公開。本頁內容非投資建議，送出前請勿填寫敏感個資。</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://ercfhxztaphfmsqrsesp.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_lUfrBVVGx_-AByno-CY0Ng_c5NxkHyR';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const STATUS_LABEL = {pending:'待審核', reviewed:'已查看', published:'已公開', replied:'已回覆', archived:'已封存'};
+let adminRowsCache = [];
+
+function esc(s){return String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmtTime(v){try{return new Date(v).toLocaleString('zh-TW',{hour12:false})}catch(e){return v}}
+function showToast(id, text, isError){
+  const el=document.getElementById(id);
+  el.textContent=text;
+  el.classList.toggle('error', !!isError);
+  el.classList.remove('hidden');
+  if(!isError) setTimeout(()=>el.classList.add('hidden'), 6000);
+}
+function showTab(t){
+  ['write','wall','admin'].forEach(x=>{
+    document.getElementById(x).classList.toggle('hidden', x!==t);
+    document.getElementById('tab'+x[0].toUpperCase()+x.slice(1)).classList.toggle('active', x===t);
+  });
+  if(t==='wall') renderWall();
+  if(t==='admin') refreshAdminAuth();
+}
+
+const msg=document.getElementById('message');
+msg.addEventListener('input',()=>document.getElementById('count').textContent=msg.value.length);
+
+document.getElementById('letterForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const btn=e.target.querySelector('button[type=submit]');
+  const payload={
+    topic: document.getElementById('category').value,
+    message: msg.value.trim(),
+    nickname: document.getElementById('nickname').value.trim() || null,
+    consent_public: document.getElementById('anonymous').checked,
+    is_public: false,
+    status: 'pending'
+  };
+  if(!payload.topic || !payload.message) return;
+  btn.disabled=true; btn.textContent='寄送中…';
+  const {error}=await db.from('bottle_messages').insert(payload);
+  btn.disabled=false; btn.textContent='寄出我的瓶中信';
+  if(error){
+    showToast('success','送出失敗，請稍後再試一次。', true);
+    console.error(error);
+    return;
+  }
+  e.target.reset();
+  document.getElementById('anonymous').checked=true;
+  document.getElementById('count').textContent='0';
+  showToast('success','瓶中信已收下！謝謝你願意分享。經審核後，同意公開的留言會匿名出現在留言牆。');
+});
+
+async function renderWall(){
+  const box=document.getElementById('wallItems');
+  box.innerHTML='<div class="panel">留言載入中…</div>';
+  const {data,error}=await db.from('bottle_messages')
+    .select('topic,message,nickname,created_at')
+    .eq('is_public', true)
+    .eq('status', 'published')
+    .order('created_at', {ascending:false})
+    .limit(60);
+  if(error){
+    box.innerHTML='<div class="panel">留言牆暫時載入失敗，請稍後再試。</div>';
+    console.error(error);
+    return;
+  }
+  box.innerHTML = data.length ? data.map(x=>`<article class="panel"><span class="tag">${esc(x.topic)}</span><p style="line-height:1.8;white-space:pre-wrap">${esc(x.message)}</p><div class="hint">${esc(x.nickname || '匿名訪客')} · ${esc(fmtTime(x.created_at))}</div></article>`).join('')
+    : '<div class="panel">目前還沒有公開留言。成為第一位留下瓶中信的人吧。</div>';
+}
+
+async function refreshAdminAuth(){
+  const {data:{session}} = await db.auth.getSession();
+  const login=document.getElementById('adminLogin');
+  const panel=document.getElementById('adminPanel');
+  if(!session){
+    login.classList.remove('hidden'); panel.classList.add('hidden');
+    return;
+  }
+  const {data:isAdmin,error}=await db.rpc('is_bottle_admin');
+  if(error || !isAdmin){
+    login.classList.remove('hidden'); panel.classList.add('hidden');
+    showToast('loginMsg','這個帳號不在管理員名單中，無法查看留言。', true);
+    return;
+  }
+  login.classList.add('hidden'); panel.classList.remove('hidden');
+  document.getElementById('adminWho').textContent='管理員：'+(session.user.email || '');
+  loadAdmin();
+}
+
+async function adminSignIn(){
+  const email=document.getElementById('adminEmail').value.trim();
+  const password=document.getElementById('adminPassword').value;
+  if(!email || !password){ showToast('loginMsg','請輸入 Email 和密碼。', true); return; }
+  const {error}=await db.auth.signInWithPassword({email,password});
+  if(error){ showToast('loginMsg','登入失敗，請確認 Email 和密碼。', true); console.error(error); return; }
+  document.getElementById('adminPassword').value='';
+  refreshAdminAuth();
+}
+async function adminSignOut(){
+  await db.auth.signOut();
+  adminRowsCache=[];
+  refreshAdminAuth();
+}
+
+async function loadAdmin(force){
+  const {data,error}=await db.from('bottle_messages')
+    .select('id,topic,message,nickname,consent_public,is_public,status,created_at')
+    .order('created_at', {ascending:false})
+    .limit(500);
+  if(error){ console.error(error); return; }
+  adminRowsCache=data;
+  renderAdmin();
+}
+
+function renderAdmin(){
+  const d=adminRowsCache;
+  const q=document.getElementById('search').value.toLowerCase();
+  const f=document.getElementById('filter').value;
+  document.getElementById('total').textContent=d.length;
+  document.getElementById('pendingCount').textContent=d.filter(x=>x.status==='pending').length;
+  document.getElementById('publicCount').textContent=d.filter(x=>x.is_public && x.status==='published').length;
+  document.getElementById('topicCount').textContent=new Set(d.map(x=>x.topic)).size;
+  const rows=d.filter(x=>(!f||x.topic===f)&&(!q||((x.message||'')+(x.nickname||'')+x.topic).toLowerCase().includes(q)));
+  document.getElementById('adminRows').innerHTML = rows.map(x=>`<tr>
+    <td>${esc(fmtTime(x.created_at))}</td>
+    <td><span class="tag">${esc(x.topic)}</span></td>
+    <td style="min-width:220px;white-space:pre-wrap">${esc(x.message)}</td>
+    <td>${esc(x.nickname || '匿名訪客')}</td>
+    <td><span class="status">${esc(STATUS_LABEL[x.status] || x.status)}</span><div class="hint">${x.consent_public ? '同意公開' : '不同意公開'}</div></td>
+    <td><div class="actions">
+      ${x.consent_public && !(x.is_public && x.status==='published') ? `<button class="approve" onclick="updateMessage('${x.id}',{is_public:true,status:'published'})">核准公開</button>` : ''}
+      ${x.is_public ? `<button class="archive" onclick="updateMessage('${x.id}',{is_public:false,status:'reviewed'})">取消公開</button>` : ''}
+      ${x.status!=='replied' ? `<button class="archive" onclick="updateMessage('${x.id}',{status:'replied'})">標記已回覆</button>` : ''}
+      ${x.status!=='archived' ? `<button class="archive" onclick="updateMessage('${x.id}',{is_public:false,status:'archived'})">封存</button>` : ''}
+    </div></td></tr>`).join('')
+    || '<tr><td colspan="6">沒有符合條件的留言</td></tr>';
+}
+
+async function updateMessage(id, patch){
+  const {error}=await db.from('bottle_messages').update(patch).eq('id', id);
+  if(error){ alert('更新失敗，請稍後再試。'); console.error(error); return; }
+  loadAdmin(true);
+}
+
+function exportCSV(){
+  const rows=[['時間','主題','留言','稱呼','同意公開','是否公開','狀態'],
+    ...adminRowsCache.map(x=>[fmtTime(x.created_at),x.topic,x.message,x.nickname||'匿名訪客',x.consent_public?'是':'否',x.is_public?'是':'否',STATUS_LABEL[x.status]||x.status])];
+  const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v ?? '').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download='世鑫財務瓶中信留言.csv'; a.click(); URL.revokeObjectURL(a.href);
+}
+
+function makeQR(){
+  const u=document.getElementById('pageUrl').value.trim(), el=document.getElementById('qr');
+  if(!u){ el.textContent='請先輸入正式網站網址。'; return; }
+  el.innerHTML='';
+  if(!window.QRCode){
+    const s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+    s.onload=()=>new QRCode(el,{text:u,width:180,height:180});
+    s.onerror=()=>el.textContent='QR 程式庫載入失敗，請確認網路連線。';
+    document.head.appendChild(s);
+  } else new QRCode(el,{text:u,width:180,height:180});
+}
+
+renderWall();
+makeQR();
+db.auth.onAuthStateChange(()=>{ if(!document.getElementById('admin').classList.contains('hidden')) refreshAdminAuth(); });
+</script>
+</body></html>
