@@ -27,7 +27,30 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 #qr{min-height:140px;display:grid;place-items:center;background:#faf9f6;border:1px dashed #d8d0c1;border-radius:14px;padding:12px;margin:12px 0}
 footer{text-align:center;color:#7c8490;font-size:12px;padding:28px 15px}
 .toast{padding:12px;border-radius:10px;background:#e8f4ec;color:#245b38;margin-top:12px}.toast.error{background:#fbeaea;color:#8c2f2f}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:7px 10px;font-size:12px;border-radius:8px}.approve{background:#245b38;color:#fff}.archive{background:#edf0f4;color:#25344a}.status{display:inline-block;border-radius:20px;padding:3px 8px;font-size:11px;font-weight:700;background:#eef2f7;color:#41546f}.loginbox{max-width:440px;margin:18px auto}
+
+.analytics{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 18px}
+.analytics .card{background:#fbfaf7;border:1px solid var(--line);border-radius:14px;padding:16px}
+.analytics h3{margin:0 0 12px;font-size:16px;color:var(--navy)}
+.analytics .wide{grid-column:1/-1}
+.bar-row{display:grid;grid-template-columns:92px 1fr 64px;gap:10px;align-items:center;margin:8px 0;font-size:13px}
+.bar-track{background:#e9e2d2;border-radius:99px;height:12px;overflow:hidden}
+.bar-fill{background:linear-gradient(90deg,var(--navy),var(--gold));height:100%;border-radius:99px;min-width:0}
+.bar-num{text-align:right;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{background:#f6f4ef;border-radius:12px;padding:12px;text-align:center}
+.kpi strong{display:block;font-size:22px;color:var(--navy)}
+.kpi span{font-size:12px;color:var(--muted)}
+.trend{display:flex;align-items:flex-end;gap:6px;height:110px;padding-top:8px}
+.trend-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.trend-bar{width:100%;max-width:28px;background:var(--navy);border-radius:6px 6px 0 0;min-height:3px}
+.trend-lab{font-size:10px;color:var(--muted);margin-top:5px;white-space:nowrap}
+.trend-val{font-size:11px;color:var(--navy);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#efe8d6;color:#6b5518;border-radius:99px;padding:6px 11px;font-size:13px}
+.insight{border-left:4px solid var(--gold);background:#fff;border-radius:8px;padding:11px 13px;margin:9px 0;line-height:1.65}
+.insight strong{color:var(--navy)}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding:26px 22px}.stats{grid-template-columns:1fr 1fr}header{align-items:flex-start;flex-direction:column}
+.analytics{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.bar-row{grid-template-columns:78px 1fr 56px}
 .toolbar input,.toolbar select{max-width:none;width:100%}.toolbar button{flex:1}
 .tablewrap{overflow:visible}table,thead,tbody,tr,td{display:block;width:100%}thead{display:none}
 tbody tr{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px;background:#fff}
@@ -70,6 +93,7 @@ tbody td:first-child{color:var(--muted);font-size:12px}
 <div id="adminPanel" class="panel hidden" style="margin-top:18px">
 <div class="toolbar" style="justify-content:space-between"><span class="hint" id="adminWho"></span><button class="secondary" onclick="adminSignOut()">登出</button></div>
 <div class="stats"><div class="stat"><strong id="total">0</strong><span>累計留言</span></div><div class="stat"><strong id="pendingCount">0</strong><span>待審核</span></div><div class="stat"><strong id="publicCount">0</strong><span>已公開</span></div><div class="stat"><strong id="topicCount">0</strong><span>不同主題</span></div></div>
+<div id="analytics" class="analytics"></div>
 <div class="toolbar"><input id="search" placeholder="搜尋留言內容…" oninput="renderAdmin()"><select id="filter" onchange="renderAdmin()"><option value="">全部主題</option><option>退休規劃</option><option>資產配置</option><option>保險保障</option><option>投資現金流</option><option>家庭財務傳承</option><option>其他問題</option></select><button class="secondary" onclick="exportCSV()">匯出 CSV</button><button class="secondary" onclick="loadAdmin(true)">重新整理</button></div>
 <div class="tablewrap"><table><thead><tr><th>時間</th><th>主題</th><th>留言</th><th>稱呼</th><th>狀態</th><th>操作</th></tr></thead><tbody id="adminRows"></tbody></table></div></div></section>
 </main><footer>世鑫營運中心｜財務顧問師王志嘉<br>留言經管理員審核後匿名公開。本頁內容非投資建議，送出前請勿填寫敏感個資。</footer>
@@ -190,6 +214,83 @@ async function loadAdmin(force){
   renderAdmin();
 }
 
+
+const TOPICS=['退休規劃','資產配置','保險保障','投資現金流','家庭財務傳承','其他問題'];
+const SUBTOPIC_RULES=[
+ {name:'醫療與健康保障',keys:['醫療','住院','手術','實支','健保','癌症','重大疾病','重疾'],dir:'適合做醫療保障缺口檢視與舊保單健檢主題。'},
+ {name:'長照安排',keys:['長照','照護','看護','失能','失智'],dir:'適合規劃長照支出來源與家庭照護分工。'},
+ {name:'退休現金流',keys:['退休','退休金','勞保','勞退','年金','退休生活'],dir:'適合做退休現金流缺口試算與提領順序規劃。'},
+ {name:'壽險與家庭責任',keys:['壽險','身故','家庭責任','房貸保障','收入中斷'],dir:'適合做家庭責任額度與保障期間盤點。'},
+ {name:'被動收入與配息',keys:['配息','股息','被動收入','現金流','月月領','殖利率'],dir:'適合談配息穩定性、稅務與本金波動管理。'},
+ {name:'資產配置與波動',keys:['配置','股債','比例','波動','下跌','風險','分散','集中'],dir:'適合做風險承受度與再平衡紀律主題。'},
+ {name:'傳承與受益人',keys:['傳承','受益人','遺囑','贈與','繼承','遺產','分配'],dir:'適合做受益人檢視、贈與節奏與家族溝通規劃。'},
+ {name:'子女教育',keys:['子女','小孩','教育','學費','留學'],dir:'適合做教育金目標金額與時間軸規劃。'},
+ {name:'房貸與債務',keys:['房貸','貸款','債務','負債','信貸','卡債'],dir:'適合做債務清償順序與現金流壓力測試。'},
+ {name:'稅務',keys:['稅','綜所','節稅','報稅'],dir:'適合整理稅務影響與申報前檢核清單。'},
+ {name:'通膨與購買力',keys:['通膨','物價','購買力','貶值'],dir:'適合談長期購買力與資產抗通膨配置。'}
+];
+const KEYWORDS=['退休','醫療','保險','配息','現金流','長照','傳承','受益人','房貸','稅','通膨','教育','資產','風險','年金','贈與','遺囑','保障'];
+function classifySubtopic(x){
+  const text=(x.message||'');
+  const hit=SUBTOPIC_RULES.find(r=>r.keys.some(k=>text.includes(k)));
+  return hit ? hit.name : '尚未分類';
+}
+function barRows(items,total){
+  const max=Math.max(1,...items.map(i=>i.count));
+  return items.map(i=>{
+    const pct=total?Math.round(i.count/total*100):0;
+    const w=i.count?Math.max(4,Math.round(i.count/max*100)):0;
+    return `<div class="bar-row"><span>${esc(i.label)}</span><div class="bar-track"><div class="bar-fill" style="width:${w}%"></div></div><span class="bar-num">${i.count} 筆 · ${pct}%</span></div>`;
+  }).join('');
+}
+function renderAnalytics(d){
+  const box=document.getElementById('analytics');
+  if(!box) return;
+  const active=d.filter(x=>x.status!=='archived');
+  const total=active.length;
+  const now=Date.now(), day=86400000;
+  const last7=active.filter(x=>now-new Date(x.created_at).getTime()<7*day).length;
+  const last30=active.filter(x=>now-new Date(x.created_at).getTime()<30*day).length;
+  const consent=active.filter(x=>x.consent_public).length;
+  const published=active.filter(x=>x.is_public&&x.status==='published').length;
+  const consentRate=total?Math.round(consent/total*100):0;
+  const publishRate=consent?Math.round(published/consent*100):0;
+  const topicItems=TOPICS.map(t=>({label:t,count:active.filter(x=>x.topic===t).length}));
+  const statusItems=Object.keys(STATUS_LABEL).map(k=>({label:STATUS_LABEL[k],count:d.filter(x=>x.status===k).length}));
+  const subCounts={};
+  active.forEach(x=>{const n=classifySubtopic(x); subCounts[n]=(subCounts[n]||0)+1;});
+  const subItems=Object.entries(subCounts).map(([label,count])=>({label,count})).sort((a,b)=>b.count-a.count).slice(0,6);
+  const kwItems=KEYWORDS.map(k=>({label:k,count:active.filter(x=>(x.message||'').includes(k)).length}))
+    .filter(i=>i.count>0).sort((a,b)=>b.count-a.count).slice(0,10);
+  const days=[];
+  for(let i=13;i>=0;i--){
+    const dt=new Date(now-i*day);
+    const key=dt.toLocaleDateString('zh-TW');
+    days.push({label:(dt.getMonth()+1)+'/'+dt.getDate(),count:active.filter(x=>new Date(x.created_at).toLocaleDateString('zh-TW')===key).length});
+  }
+  const maxDay=Math.max(1,...days.map(x=>x.count));
+  const trend=days.map(x=>`<div class="trend-col" title="${x.label}：${x.count} 筆"><span class="trend-val">${x.count||''}</span><div class="trend-bar" style="height:${Math.max(3,Math.round(x.count/maxDay*72))}px"></div><span class="trend-lab">${x.label}</span></div>`).join('');
+  const topSubs=subItems.filter(i=>i.label!=='尚未分類').slice(0,3);
+  const insights=topSubs.length ? topSubs.map((i,idx)=>{
+      const rule=SUBTOPIC_RULES.find(r=>r.name===i.label);
+      return `<div class="insight"><strong>${idx+1}. ${esc(i.label)}</strong>（${i.count} 筆）<br>${esc(rule?rule.dir:'')}</div>`;
+    }).join('')
+    : '<p class="hint">留言累積後，這裡會依子議題熱度自動給出規劃與講座方向建議。</p>';
+  box.innerHTML=`
+   <div class="card wide"><h3>分析總覽（不含已封存）</h3><div class="kpis">
+     <div class="kpi"><strong>${last7}</strong><span>近 7 天留言</span></div>
+     <div class="kpi"><strong>${last30}</strong><span>近 30 天留言</span></div>
+     <div class="kpi"><strong>${consentRate}%</strong><span>同意公開率（${consent}/${total}）</span></div>
+     <div class="kpi"><strong>${publishRate}%</strong><span>同意後已公開率（${published}/${consent}）</span></div>
+   </div></div>
+   <div class="card"><h3>主題分布</h3>${barRows(topicItems,total)}</div>
+   <div class="card"><h3>處理狀態分布</h3>${barRows(statusItems,d.length)}</div>
+   <div class="card"><h3>熱門子議題（依留言關鍵字自動分類）</h3>${subItems.length?barRows(subItems,total):'<p class="hint">尚無資料</p>'}</div>
+   <div class="card"><h3>常見關鍵字</h3><div class="chips">${kwItems.length?kwItems.map(i=>`<span class="chip">${esc(i.label)} · ${i.count}</span>`).join(''):'<span class="hint">尚無關鍵字資料</span>'}</div></div>
+   <div class="card wide"><h3>近 14 天留言趨勢</h3><div class="trend">${trend}</div></div>
+   <div class="card wide"><h3>規劃方向建議</h3>${insights}<p class="hint">子議題由關鍵字自動判斷，僅供趨勢整理，正式規劃前請再人工確認留言內容。</p></div>`;
+}
+
 function renderAdmin(){
   const d=adminRowsCache;
   const q=document.getElementById('search').value.toLowerCase();
@@ -198,6 +299,7 @@ function renderAdmin(){
   document.getElementById('pendingCount').textContent=d.filter(x=>x.status==='pending').length;
   document.getElementById('publicCount').textContent=d.filter(x=>x.is_public && x.status==='published').length;
   document.getElementById('topicCount').textContent=new Set(d.map(x=>x.topic)).size;
+  renderAnalytics(d);
   const rows=d.filter(x=>(!f||x.topic===f)&&(!q||((x.message||'')+(x.nickname||'')+x.topic).toLowerCase().includes(q)));
   document.getElementById('adminRows').innerHTML = rows.map(x=>`<tr>
     <td>${esc(fmtTime(x.created_at))}</td>
