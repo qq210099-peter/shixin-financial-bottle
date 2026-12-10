@@ -68,6 +68,18 @@ footer{text-align:center;color:#7c8490;font-size:12px;padding:28px 15px}
 .sample .a{color:#475569;font-size:14px}
 .sample-label{font-size:11px;letter-spacing:.12em;color:#9a7b35;font-weight:800}
 footer a{color:#9aa3ae;text-decoration:none;cursor:pointer}
+
+.host-photo{width:88px;height:118px;object-fit:cover;object-position:top;border-radius:14px;flex:none;border:2px solid var(--gold)}
+.namecard{margin-top:16px;background:linear-gradient(135deg,#2b2320,#17120f);color:#fff;border-radius:16px;padding:20px;position:relative;overflow:hidden}
+.namecard:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff33;border-radius:50%;right:-80px;bottom:-95px;box-shadow:0 0 0 18px #ffffff08,0 0 0 38px #ffffff05}
+.namecard-top{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.namecard-top img{width:48px;height:40px;object-fit:contain}
+.namecard-brand{letter-spacing:.14em;font-weight:800}.namecard-brand small{display:block;letter-spacing:.18em;color:#d8cfc4;font-size:10px;margin-top:3px}
+.namecard-name{font-size:30px;font-weight:800;letter-spacing:.18em;margin:20px 0 4px;position:relative;z-index:1}
+.namecard-name span{font-size:15px;letter-spacing:.1em;color:#e8ddcb;margin-left:10px}
+.namecard-slogan{color:#e8ddcb;letter-spacing:.14em;margin:12px 0;position:relative;z-index:1}
+.namecard-qual{border-left:3px solid #fff;padding-left:12px;line-height:1.8;position:relative;z-index:1}
+.namecard-company{margin-top:16px;color:#cfc4b4;font-size:13px;position:relative;z-index:1}
 @media(max-width:760px){.sample-grid{grid-template-columns:1fr}.hero h1{font-size:32px}}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding:26px 22px}.stats{grid-template-columns:1fr 1fr}header{align-items:flex-start;flex-direction:column}
 .analytics{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.bar-row{grid-template-columns:78px 1fr 56px}
@@ -109,7 +121,14 @@ tbody td:first-child{color:var(--muted);font-size:12px}
 <div class="step"><div class="num">2</div><div><b>留下真實問題</b><div class="hint">不需要專業術語，用自己的話說就好。</div></div></div>
 <div class="step"><div class="num">3</div><div><b>等待整理與回應</b><div class="hint">我們會定期彙整常見議題，在留言牆與講座中整理回覆。</div></div></div></div>
 <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
-<div class="host"><div class="avatar">王</div><div><b>主持人｜王志嘉</b><div class="hint">世鑫營運中心財務顧問師，陪伴家庭整理退休、保障、資產與傳承問題。瓶中信是讓大家先安心提問的地方，不需要先決定要不要規劃。</div></div></div>
+<div class="host"><img class="host-photo" src="host-photo.jpg" alt="王志嘉照片"><div><b>主持人｜王志嘉 協理</b><div class="hint">世煒保險經紀人股份有限公司，陪伴家庭整理退休、保障、資產與傳承問題。瓶中信是讓大家先安心提問的地方，不需要先決定要不要規劃。</div></div></div>
+<div class="namecard" aria-label="王志嘉名片">
+<div class="namecard-top"><img src="shiwei-logo.png" alt="SHIWEI 標誌"><div class="namecard-brand">SHIWEI<small>INSURANCE BROKER</small></div></div>
+<div class="namecard-name">王志嘉<span>協理</span></div>
+<div class="namecard-slogan">世代傳承・煥然光芒</div>
+<div class="namecard-qual">人身、投資型、外幣及<br>財產保險資格測驗合格</div>
+<div class="namecard-company">世煒保險經紀人股份有限公司</div>
+</div>
 <div class="promise"><b>我們的承諾</b><br>留言預設匿名，不要求電話或帳戶資料；不會因為你留言就主動推銷。同意公開的留言經審核後匿名上牆，我們會定期挑選常見問題整理回覆，作為講座與內容主題。</div>
 </div></div></section>
 <section id="wall" class="hidden"><div class="hero"><div class="eyebrow">COMMUNITY VOICES</div><h1>漂流而來的每一份心聲</h1><p>這裡呈現經審核後匿名公開的留言。讓問題被看見，讓討論從理解開始。</p></div><div class="sample-grid">
