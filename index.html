@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101d31">
-<title>世鑫・財務瓶中信</title>
+<title>世鑫・財務瓶中信｜匿名問財務問題</title>
+<meta name="description" content="把退休、保障、資產配置與家庭傳承的疑問，匿名裝進一封瓶中信。免註冊、不主動推銷，由世鑫營運中心財務顧問師王志嘉定期整理回覆。">
+<meta property="og:title" content="世鑫・財務瓶中信">
+<meta property="og:description" content="有些財務問題不好意思開口，就匿名寫進瓶中信。">
+<meta property="og:type" content="website">
 <style>
 :root{--navy:#101d31;--navy2:#172944;--gold:#c9a45f;--cream:#f7f4ed;--ink:#1e293b;--muted:#687386;--line:#e5e0d6}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif}
@@ -49,6 +53,22 @@ footer{text-align:center;color:#7c8490;font-size:12px;padding:28px 15px}
 .chip{background:#efe8d6;color:#6b5518;border-radius:99px;padding:6px 11px;font-size:13px}
 .insight{border-left:4px solid var(--gold);background:#fff;border-radius:8px;padding:11px 13px;margin:9px 0;line-height:1.65}
 .insight strong{color:var(--navy)}
+
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative;z-index:1}
+.badge{border:1px solid #c9a45f88;color:#f0dfba;border-radius:99px;padding:7px 12px;font-size:13px;font-weight:700;background:#ffffff10}
+.prompts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.prompt{background:#f6f1e5;color:#6b5518;border:1px solid #e7dbc0;border-radius:99px;padding:8px 12px;font-size:13px;font-weight:650}
+.prompt:hover{background:#efe3c8}
+.host{display:flex;gap:14px;align-items:flex-start}
+.avatar{width:54px;height:54px;border-radius:50%;background:linear-gradient(140deg,var(--navy),#2a4a6e);color:#f0dfba;display:grid;place-items:center;font-size:22px;font-weight:800;flex:none;border:2px solid var(--gold)}
+.promise{background:#fbf7ec;border:1px solid #ecdfc2;border-radius:13px;padding:13px 15px;line-height:1.75;font-size:14px;margin-top:14px}
+.sample-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.sample{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;line-height:1.75}
+.sample .q{font-weight:750;color:var(--navy);margin:10px 0 8px}
+.sample .a{color:#475569;font-size:14px}
+.sample-label{font-size:11px;letter-spacing:.12em;color:#9a7b35;font-weight:800}
+footer a{color:#9aa3ae;text-decoration:none;cursor:pointer}
+@media(max-width:760px){.sample-grid{grid-template-columns:1fr}.hero h1{font-size:32px}}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding:26px 22px}.stats{grid-template-columns:1fr 1fr}header{align-items:flex-start;flex-direction:column}
 .analytics{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.bar-row{grid-template-columns:78px 1fr 56px}
 .toolbar input,.toolbar select{max-width:none;width:100%}.toolbar button{flex:1}
@@ -61,13 +81,22 @@ tbody td:first-child{color:var(--muted);font-size:12px}
 </head>
 <body>
 <header><div class="brand">世鑫營運中心<small>財務顧問師 王志嘉｜FINANCIAL MESSAGE BOTTLE</small></div>
-<nav><button id="tabWrite" class="active" onclick="showTab('write')">寫瓶中信</button><button id="tabWall" onclick="showTab('wall')">公開留言牆</button><button id="tabAdmin" onclick="showTab('admin')">管理後台</button></nav></header>
+<nav><button id="tabWrite" class="active" onclick="showTab('write')">寫瓶中信</button><button id="tabWall" onclick="showTab('wall')">公開留言牆</button></nav></header>
 <main>
 <section id="write">
-<div class="hero"><div class="eyebrow">YOUR VOICE MATTERS</div><h1>把心中的財務問題，<br>裝進一封瓶中信。</h1><p>退休、保障、資產配置，或任何正在煩惱的財務課題，都可以在這裡留下訊息。每一份提問，都是重新整理未來的起點。</p></div>
+<div class="hero"><div class="eyebrow">YOUR VOICE MATTERS</div><h1>有些財務問題不好意思開口，<br>就匿名寫進瓶中信。</h1><p>退休夠不夠用、保險買得對不對、資產怎麼安排、財產如何傳給下一代——不用留下姓名，也不用先懂專業術語。把疑問寫下來，我們定期整理常見問題，在公開留言牆與講座中回覆。</p>
+<div class="badges"><span class="badge">匿名提問</span><span class="badge">免註冊</span><span class="badge">不因留言主動推銷</span><span class="badge">定期整理回覆</span></div></div>
 <div class="grid">
 <div class="panel"><h2>寫下你的瓶中信</h2>
 <form id="letterForm">
+<div class="hint">不知道怎麼開頭？點一個範例，改成你的狀況就好：</div>
+<div class="prompts">
+<button type="button" class="prompt" onclick="fillPrompt('退休規劃','我希望退休後每個月有穩定的生活費，現在應該先準備多少、從哪裡開始？')">退休後每月要多少才夠？</button>
+<button type="button" class="prompt" onclick="fillPrompt('保險保障','我以前買了好幾張保單，不確定醫療保障夠不夠，應該先檢查什麼？')">我的醫療保障夠嗎？</button>
+<button type="button" class="prompt" onclick="fillPrompt('投資現金流','我想靠配息增加每月現金流，但又怕本金波動，應該怎麼想？')">配息現金流怎麼安排？</button>
+<button type="button" class="prompt" onclick="fillPrompt('家庭財務傳承','想把財產留給孩子，又怕分配不公平，應該先從哪一步談起？')">財產傳承怎麼開口？</button>
+<button type="button" class="prompt" onclick="fillPrompt('資產配置','我的錢大多放在定存和股票，比例應該怎麼調整比較安心？')">資產比例怎麼配？</button>
+</div>
 <div class="field"><label for="category">想聊聊哪個主題？</label><select id="category" required><option value="">請選擇主題</option><option>退休規劃</option><option>資產配置</option><option>保險保障</option><option>投資現金流</option><option>家庭財務傳承</option><option>其他問題</option></select></div>
 <div class="field"><label for="message">你的問題或想法</label><textarea id="message" maxlength="1200" required placeholder="例如：我希望退休後每個月有穩定現金流，現在可以從哪裡開始規劃？"></textarea><div class="hint" style="text-align:right"><span id="count">0</span>/1200</div></div>
 <div class="field"><label for="nickname">稱呼（選填）</label><input id="nickname" maxlength="30" placeholder="可以留空，使用匿名方式"></div>
@@ -78,11 +107,18 @@ tbody td:first-child{color:var(--muted);font-size:12px}
 <div class="panel"><h2>一封瓶中信，三個步驟</h2><div class="steps">
 <div class="step"><div class="num">1</div><div><b>選擇主題</b><div class="hint">找到最貼近你目前需求的方向。</div></div></div>
 <div class="step"><div class="num">2</div><div><b>留下真實問題</b><div class="hint">不需要專業術語，用自己的話說就好。</div></div></div>
-<div class="step"><div class="num">3</div><div><b>等待整理與回應</b><div class="hint">管理者可彙整常見議題，作為講座與內容規劃參考。</div></div></div></div>
+<div class="step"><div class="num">3</div><div><b>等待整理與回應</b><div class="hint">我們會定期彙整常見議題，在留言牆與講座中整理回覆。</div></div></div></div>
 <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
-<h2>活動現場 QR Code</h2><div class="field"><label for="pageUrl">正式網站網址</label><input id="pageUrl" value="https://qq210099-peter.github.io/shixin-financial-bottle/" placeholder="部署後貼上網址，例如 https://your-site.tw"></div><button class="secondary" onclick="makeQR()">產生 QR Code</button><div id="qr"><span class="hint">輸入部署後網址即可產生掃碼圖（需連線載入 QR 程式庫）。</span></div><div class="hint">可將 QR Code 放在講座投影片、桌牌、海報或直播畫面。</div>
+<div class="host"><div class="avatar">王</div><div><b>主持人｜王志嘉</b><div class="hint">世鑫營運中心財務顧問師，陪伴家庭整理退休、保障、資產與傳承問題。瓶中信是讓大家先安心提問的地方，不需要先決定要不要規劃。</div></div></div>
+<div class="promise"><b>我們的承諾</b><br>留言預設匿名，不要求電話或帳戶資料；不會因為你留言就主動推銷。同意公開的留言經審核後匿名上牆，我們會定期挑選常見問題整理回覆，作為講座與內容主題。</div>
 </div></div></section>
-<section id="wall" class="hidden"><div class="hero"><div class="eyebrow">COMMUNITY VOICES</div><h1>漂流而來的每一份心聲</h1><p>這裡呈現經審核後匿名公開的留言。讓問題被看見，讓討論從理解開始。</p></div><div id="wallItems" class="grid" style="grid-template-columns:1fr 1fr"></div></section>
+<section id="wall" class="hidden"><div class="hero"><div class="eyebrow">COMMUNITY VOICES</div><h1>漂流而來的每一份心聲</h1><p>這裡呈現經審核後匿名公開的留言。讓問題被看見，讓討論從理解開始。</p></div><div class="sample-grid">
+<article class="sample"><span class="sample-label">示範問答</span><div class="q">退休後每個月要準備多少生活費？</div><div class="a">先從目前每月支出、退休後想保留的生活方式，以及勞保勞退能提供多少開始盤點，缺口才是需要自己準備的部分。</div></article>
+<article class="sample"><span class="sample-label">示範問答</span><div class="q">保單買了很多張，保障就一定夠嗎？</div><div class="a">不一定。張數不等於保障，要看醫療、重大疾病與家庭責任的額度是否對應現在的生活階段。</div></article>
+<article class="sample"><span class="sample-label">示範問答</span><div class="q">想把財產留給孩子，什麼時候開始談？</div><div class="a">越早越好。先確認受益人安排與家人想法，再談贈與節奏與稅務，溝通通常比工具更重要。</div></article>
+</div>
+<h2 style="margin-top:26px">大家留下的瓶中信</h2>
+<div id="wallItems" class="grid" style="grid-template-columns:1fr 1fr"></div></section>
 <section id="admin" class="hidden"><div class="hero"><div class="eyebrow">PRIVATE WORKSPACE</div><h1>瓶中信管理台</h1><p>查看留言、搜尋主題、匯出 CSV，並整理後續服務方向。</p></div>
 <div id="adminLogin" class="panel loginbox"><h2>管理員登入</h2>
 <div class="field"><label for="adminEmail">Email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="管理員 Email"></div>
@@ -95,8 +131,10 @@ tbody td:first-child{color:var(--muted);font-size:12px}
 <div class="stats"><div class="stat"><strong id="total">0</strong><span>累計留言</span></div><div class="stat"><strong id="pendingCount">0</strong><span>待審核</span></div><div class="stat"><strong id="publicCount">0</strong><span>已公開</span></div><div class="stat"><strong id="topicCount">0</strong><span>不同主題</span></div></div>
 <div id="analytics" class="analytics"></div>
 <div class="toolbar"><input id="search" placeholder="搜尋留言內容…" oninput="renderAdmin()"><select id="filter" onchange="renderAdmin()"><option value="">全部主題</option><option>退休規劃</option><option>資產配置</option><option>保險保障</option><option>投資現金流</option><option>家庭財務傳承</option><option>其他問題</option></select><button class="secondary" onclick="exportCSV()">匯出 CSV</button><button class="secondary" onclick="loadAdmin(true)">重新整理</button></div>
-<div class="tablewrap"><table><thead><tr><th>時間</th><th>主題</th><th>留言</th><th>稱呼</th><th>狀態</th><th>操作</th></tr></thead><tbody id="adminRows"></tbody></table></div></div></section>
-</main><footer>世鑫營運中心｜財務顧問師王志嘉<br>留言經管理員審核後匿名公開。本頁內容非投資建議，送出前請勿填寫敏感個資。</footer>
+<div class="tablewrap"><table><thead><tr><th>時間</th><th>主題</th><th>留言</th><th>稱呼</th><th>狀態</th><th>操作</th></tr></thead><tbody id="adminRows"></tbody></table></div><hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+<h2>活動現場 QR Code</h2><div class="field"><label for="pageUrl">正式網站網址</label><input id="pageUrl" value="https://qq210099-peter.github.io/shixin-financial-bottle/"></div><button class="secondary" onclick="makeQR()">產生 QR Code</button><div id="qr"><span class="hint">點上方按鈕產生掃碼圖，可放在講座投影片、桌牌、海報或直播畫面。</span></div>
+</div></section>
+</main><footer>世鑫營運中心｜財務顧問師王志嘉<br>留言經管理員審核後匿名公開。本頁內容非投資建議，送出前請勿填寫敏感個資。<br><a id="tabAdmin" onclick="showTab('admin')">管理員入口</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = 'https://ercfhxztaphfmsqrsesp.supabase.co';
@@ -167,7 +205,7 @@ async function renderWall(){
     return;
   }
   box.innerHTML = data.length ? data.map(x=>`<article class="panel"><span class="tag">${esc(x.topic)}</span><p style="line-height:1.8;white-space:pre-wrap">${esc(x.message)}</p><div class="hint">${esc(x.nickname || '匿名訪客')} · ${esc(fmtTime(x.created_at))}</div></article>`).join('')
-    : '<div class="panel">目前還沒有公開留言。成為第一位留下瓶中信的人吧。</div>';
+    : '<div class="panel">公開留言整理中。你也可以成為第一位留下瓶中信的人。</div>';
 }
 
 async function refreshAdminAuth(){
@@ -344,8 +382,16 @@ function makeQR(){
   } else new QRCode(el,{text:u,width:180,height:180});
 }
 
+function fillPrompt(topic,text){
+  document.getElementById('category').value=topic;
+  const m=document.getElementById('message');
+  m.value=text;
+  document.getElementById('count').textContent=text.length;
+  m.focus();
+}
 renderWall();
-makeQR();
+if(location.hash==='#admin') showTab('admin');
+else if(location.hash==='#wall') showTab('wall');
 db.auth.onAuthStateChange(()=>{ if(!document.getElementById('admin').classList.contains('hidden')) refreshAdminAuth(); });
 </script>
 </body></html>
